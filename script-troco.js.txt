@@ -1,0 +1,22 @@
+function calcularTroco() {
+  let compra = parseFloat(document.getElementById("valorCompra").value);
+  let pago = parseFloat(document.getElementById("valorPago").value);
+
+  if (pago < compra) {
+    document.getElementById("resultadoTroco").innerText =
+      "Quantia insuficiente!";
+    return;
+  }
+
+  let troco = pago - compra;
+  let notas = [50, 20, 10, 5, 2, 1];
+  let resultado = `Troco: R$ ${troco}\n`;
+
+  for (let nota of notas) {
+    let qtd = Math.floor(troco / nota);
+    resultado += `Notas de R$ ${nota}: ${qtd}\n`;
+    troco %= nota;
+  }
+
+  document.getElementById("resultadoTroco").innerText = resultado;
+}
